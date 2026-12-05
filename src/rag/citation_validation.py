@@ -32,6 +32,7 @@ _SENTENCE = re.compile(
     r".+?(?:[.!?]" + _CITATION_TAIL + r")(?=\s+[A-Z0-9\"']|\s*$)",
     re.DOTALL | re.IGNORECASE,
 )
+_LIST_ITEM = re.compile(r"(?m)^\s*(?:[-*+]\s+|\d+[.)]\s+)")
 
 
 # پاسخ را به ادعاهای جداگانه تقسیم می‌کند تا هر ادعا مستقل بررسی شود.
@@ -40,6 +41,24 @@ def split_claims(answer: str) -> list[str]:
     if not isinstance(answer, str) or not answer.strip():
         return []
     text = answer.strip()
+
+    # Keep Markdown list items separate. Without this, several bullets could be
+    # merged into one claim and a citation on the last bullet could mask earlier
+    # uncited bullets. A citation on its own continuation line stays with that item.
+    if _LIST_ITEM.search(text):
+        blocks = re.split(r"(?m)(?=^\s*(?:[-*+]\s+|\d+[.)]\s+))", text)
+        claims = []
+        for block in blocks:
+            block = _LIST_ITEM.sub("", block.strip(), count=1)
+            if block:
+                claims.extend(_split_sentence_block(block))
+        return claims
+
+    return _split_sentence_block(text)
+
+
+def _split_sentence_block(text: str) -> list[str]:
+    """Split one paragraph or list item into sentence-like claims."""
     pieces = [m.group(0).strip() for m in _SENTENCE.finditer(text)]
     # هر متنی که بعد از آخرین جمله مانده (مثلاً جمله بدون نقطه پایانی) هم یک Claim است.
     end = max((m.end() for m in _SENTENCE.finditer(text)), default=0)

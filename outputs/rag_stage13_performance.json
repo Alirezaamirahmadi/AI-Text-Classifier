@@ -1,0 +1,124 @@
+{
+  "generated_at_utc": "2026-12-04T19:33:50.171859+00:00",
+  "status": "measured",
+  "stage12_reference": {
+    "avg_latency_s": 19.887,
+    "p95_latency_s": 24.122,
+    "total_tokens": 115152,
+    "source_sha": "c0694ac430749c0acf9bd638796f16e92801d83d"
+  },
+  "prompt_runs": [
+    {
+      "variant": "A",
+      "cases": 78,
+      "avg_latency_s": 24.924,
+      "p95_latency_s": 35.253,
+      "total_tokens": 109747,
+      "provider_errors": 0,
+      "run_time": "2026-12-04T17:48:12.596350+00:00",
+      "independent_repeats": 1
+    },
+    {
+      "variant": "B",
+      "cases": 78,
+      "avg_latency_s": 19.423,
+      "p95_latency_s": 27.314,
+      "total_tokens": 105070,
+      "provider_errors": 0,
+      "run_time": "2026-12-04T17:48:12.596350+00:00",
+      "independent_repeats": 1
+    },
+    {
+      "variant": "C",
+      "cases": 78,
+      "avg_latency_s": 26.032,
+      "p95_latency_s": 39.963,
+      "total_tokens": 109403,
+      "provider_errors": 0,
+      "run_time": "2026-12-04T17:48:12.596350+00:00",
+      "independent_repeats": 1
+    }
+  ],
+  "three_independent_repeat_runs": "not_measured",
+  "prompt_D_run": {
+    "source_file": "outputs/rag_stage13_prompt_D.json",
+    "sha": "afd7f8b71d334a7fc14b81c1434a529bfa3d25f7",
+    "avg_latency_s": 26.399,
+    "p95_latency_s": 35.97,
+    "total_tokens": 109945,
+    "provider_errors": 0,
+    "independent_repeats": 1,
+    "repeat_status": "one full 78-question prompt run; not three independent performance repetitions"
+  },
+  "runs": [
+    {
+      "run_id": "20261205T211611Z",
+      "prompt": "D",
+      "model": "qwen2.5-3b-instruct",
+      "questions": 78,
+      "avg_latency_s": 4.285,
+      "p95_latency_s": 12.725,
+      "total_latency_s": 334.27,
+      "total_tokens": 109996,
+      "provider_errors": 0,
+      "source": "user-provided Windows terminal output",
+      "git_sha": "not_recorded_in_this_run_output",
+      "repeat_number": 1,
+      "notes": [
+        "HF Hub unauthenticated warning appeared during model loading; run continued to completion.",
+        "This dedicated performance trial is kept separate from the prompt-comparison D run (avg 26.399s, P95 35.970s). The large latency difference needs two more runs under unchanged provider/model settings."
+      ]
+    },
+    {
+      "run_id": "20261205T214306Z",
+      "prompt": "D",
+      "model": "qwen2.5-3b-instruct",
+      "questions": 78,
+      "avg_latency_s": 4.309,
+      "p95_latency_s": 12.806,
+      "total_latency_s": 336.13,
+      "total_tokens": 110282,
+      "provider_errors": 0,
+      "source": "user-provided Windows terminal output",
+      "git_sha": "not_recorded_in_this_run_output",
+      "repeat_number": 2
+    },
+    {
+      "run_id": "20261205T215322Z",
+      "prompt": "D",
+      "model": "qwen2.5-3b-instruct",
+      "questions": 78,
+      "avg_latency_s": 4.457,
+      "p95_latency_s": 11.485,
+      "total_latency_s": 347.644,
+      "total_tokens": 110393,
+      "provider_errors": 0,
+      "source": "user-provided Windows terminal output",
+      "git_sha": "not_recorded_in_this_run_output",
+      "repeat_number": 3,
+      "note": "HF Hub unauthenticated warning shown; run completed successfully."
+    }
+  ],
+  "required_independent_runs": 3,
+  "completed_independent_D_runs": 3,
+  "note": "Three dedicated D performance trials from before the bullet-claim validator fix remain listed separately. A corrected-validator full E2E D run is recorded separately; do not combine unlike protocols.",
+  "aggregate_D": {
+    "runs": 3,
+    "avg_latency_mean_s": 4.35,
+    "p95_latency_mean_s": 12.339,
+    "total_tokens_mean": 110224,
+    "provider_errors_total": 0,
+    "aggregation_method": "arithmetic mean of the three run-level average and p95 values; individual runs remain listed separately"
+  },
+  "post_fix_prompt_D_e2e_run": {
+    "source_file": "outputs/rag_stage13_prompt_D.json",
+    "run_sha": "afd7f8b71d334a7fc14b81c1434a529bfa3d25f7",
+    "avg_latency_s": 5.979,
+    "p95_latency_s": 9.981,
+    "total_tokens": 111665,
+    "provider_errors": 0,
+    "timestamp_start": "2026-12-05T22:21:26.129959+00:00",
+    "timestamp_end": "2026-12-05T22:29:12.578621+00:00",
+    "note": "One full E2E run after bullet-aware citation splitting; kept separate from the three earlier dedicated performance trials."
+  }
+}
