@@ -1,7 +1,7 @@
 # گزارش Stage 13 — بهینه‌سازی Generation و اعتبارسنجی RAG
 
-**وضعیت فعلی: PARTIALLY_READY؛ کار Stage 13 ادامه دارد**  
-**مبنای فایل‌های موجود:** checkout محلی روی `c0694ac430749c0acf9bd638796f16e92801d83d` است. Commit نهایی Stage 12 روی GitHub که کاربر گزارش کرده `6612a91b9087f784e924a3d6eb1792dbd312df90` است؛ این checkout هنوز آن commit را در HEAD ندارد. SHA نهایی Stage 13 هنوز وجود ندارد.
+**وضعیت فعلی: PARTIALLY_READY**  
+**Commit بررسی‌شده:** `a47cefdbf9ffcc68957bfd79b4b3dc069b266b94`. GitHub Actions برای همین SHA موفق بوده است. اجرای نهایی D در فایل خروجی SHA زمان اجرا `afd7f8b71d334a7fc14b81c1434a529bfa3d25f7` را نشان می‌دهد و ثبت کرده که worktree هنگام اجرا تغییرات commit‌نشده داشته؛ این دو SHA را نباید یکی دانست.
 
 ## مقایسه با Stage 11
 
@@ -95,16 +95,16 @@ A/B/C نسبت به Stage 12 بهبودی در پاسخ‌های `answered` ند
 
 ## Benchmark و Regression
 
-Benchmark و نتایج معنایی در `outputs/rag_stage13_benchmark.json` و `outputs/rag_stage13_semantic_evaluation.json` ثبت شده‌اند. سه اجرای Performance اختصاصی قبلی D به‌صورت جداگانه در `outputs/rag_stage13_performance.json` حفظ شده‌اند؛ E2E جدید بعد از parser fix (avg=5.979s، P95=9.981s) به‌عنوان پروتکل جدا ثبت شده است. نتیجهٔ CI سبز فعلی مربوط به Stage 12 است؛ CI روی Stage 13 و SHA نهایی هنوز اجرا نشده. Regression فعلی پس از اصلاح bullet parser دوباره اجرا/گزارش نشده است.
+Benchmark و نتایج معنایی در `outputs/rag_stage13_benchmark.json` و `outputs/rag_stage13_semantic_evaluation.json` ثبت شده‌اند. سه اجرای Performance اختصاصی قبلی D به‌صورت جداگانه در `outputs/rag_stage13_performance.json` حفظ شده‌اند؛ E2E جدید بعد از parser fix (avg=5.979s، P95=9.981s) به‌عنوان پروتکل جدا ثبت شده است. GitHub Actions برای commit `a47cefdbf9ffcc68957bfd79b4b3dc069b266b94` با موفقیت پایان یافت (run `47578790431`). مراحل نصب dependencyها، تست‌های RAG و citation smoke test همگی موفق بودند. شمار دقیق تست‌ها از خروجی خلاصه‌شده ثبت نشده است؛ نتیجه را فقط به‌صورت CI سبز گزارش می‌کنیم.
 
 ## گام‌های باقی‌مانده
 
-1. پس از اصلاح `citation_validation.py`، تست چهارسویه و کل `pytest` در venv اجرا و نتیجه ثبت شود.
-2. تغییرات را Commit و Push کنید؛ SHA دقیق commit را به من بده تا گزارش روی همان SHA به‌روز شود.
-3. GitHub Actions را روی همان SHA بررسی و نتیجه را ثبت کنید.
+1. در صورت نیاز به ثبت گزارش به‌روز در GitHub، همین گزارش و `outputs/rag_stage13_regression.json` را commit و push کنید.
+2. اجرای محلی کامل pytest پس از اصلاح bullet parser، با SHA خودش، هنوز ثبت نشده است.
 
 
 ## وضعیت پذیرش
 
-**PARTIALLY_READY** — اجرای D و ارزیابی معنایی مستقل انجام شده، اما صحت و Citation هنوز خطا دارند: ۴ پاسخ محتوایی wrong، سه پاسخ به سؤال غیرقابل‌پاسخ، و ۱۲ false abstention. تست‌ها پس از اصلاح parser، Commit/Push و CI روی SHA نهایی باقی است.
+**PARTIALLY_READY** — اجرای D و ارزیابی معنایی مستقل انجام شده، اما صحت و Citation هنوز خطا دارند: ۴ پاسخ محتوایی wrong، سه پاسخ به سؤال غیرقابل‌پاسخ، و ۱۲ false abstention. CI روی SHA بالا سبز است. شمار محلی ۱۷۵ تستی که قبلاً گزارش شده بود پیش از اصلاح parser بوده و اجرای محلی پس از اصلاح parser هنوز مستند نشده است.
+
 

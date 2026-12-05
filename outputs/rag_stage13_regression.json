@@ -1,15 +1,15 @@
 {
   "generated_at_utc": "2026-12-06",
-  "status": "local_tests_passed_user_reported; final_sha_and_ci_pending",
-  "last_verified_ci_sha": "6612a91b9087f784e924a3d6eb1792dbd312df90",
-  "last_verified_ci": "green for Stage 12 only",
+  "status": "github_ci_passed_on_commit",
+  "last_verified_ci_sha": "a47cefdbf9ffcc68957bfd79b4b3dc069b266b94",
+  "last_verified_ci": "success",
   "local_full_suite": "passed_in_user_windows_venv_175_tests_user_reported; SHA not supplied",
   "new_stage13_tests": {
     "file": "tests/test_rag_stage13_prompts.py",
     "cases": "5 cases: 4 selectable prompt variants plus Markdown bullet claim-splitting regression",
     "status": "not_run_after_bullet_parser_fix"
   },
-  "note": "Earlier user-reported 4 prompt checks and 175 full-suite tests predate the Markdown bullet claim-splitting fix. Current test has 5 cases; rerun both commands in the project venv before commit. CI remains pending.",
+  "note": "GitHub Actions passed on commit a47cefdbf9ffcc68957bfd79b4b3dc069b266b94. This confirms CI execution for the committed suite. The earlier local 175-test count was user-reported and predates the bullet-parser fix; do not present it as a post-fix local run.",
   "local_workspace_attempt": {
     "command": "python -m pytest -q -p no:cacheprovider tests\\test_rag_stage13_prompts.py",
     "result": "blocked_before_test_collection",
@@ -22,7 +22,15 @@
     "result": "3 passed",
     "note": "This predates adding D and does not verify the current 4-case test."
   },
-  "stage13_ci": "not_run_on_final_sha",
+  "stage13_ci": "passed",
+  "ci_run_id": 47578790431,
+  "ci_run_url": "https://github.com/Alirezaamirahmadi/AI-Text-Classifier/actions/runs/47578790431",
+  "ci_job": "test",
+  "ci_steps": [
+    "Install dependencies: success",
+    "Run RAG tests: success",
+    "Run citation smoke test: success"
+  ],
   "user_reported_windows_venv": {
     "stage13_prompt_tests": {
       "command": "python -m pytest -q -p no:cacheprovider tests\\test_rag_stage13_prompts.py",
